@@ -1,0 +1,119 @@
+@model IEnumerable<eticaretsitesi.Models.Order>
+
+@{
+    ViewData["Title"] = "Siparişlerim";
+}
+
+<div class="container mt-4 mb-5">
+    <h2 class="mb-4"><i class="bi bi-box-seam"></i> Siparişlerim</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info py-5 text-center shadow-sm border-0 rounded-4">
+            <i class="bi bi-info-circle text-info mb-3" style="font-size: 3rem;"></i>
+            <h4 class="alert-heading">Henüz Hiç Siparişiniz Yok</h4>
+            <p>Mağazamızdan ürün sipariş ederek ilk alışverişinizi yapabilirsiniz.</p>
+            <a asp-controller="Products" asp-action="Index" class="btn btn-primary mt-3 px-4 py-2">Alışverişe Başla</a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var order in Model.OrderByDescending(o => o.OrderDate))
+            {
+                <div class="col-12">
+                    <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+                        <div class="card-header bg-light py-3 d-flex flex-wrap justify-content-between align-items-center">
+                            <div>
+                                <span class="text-muted small me-3">Sipariş No:</span>
+                                <strong class="fs-5">#@order.Id.ToString("D6")</strong>
+                            </div>
+                            <div class="mt-2 mt-md-0 d-flex align-items-center">
+                                <span class="text-muted small me-3">Tarih:</span>
+                                <strong class="me-4 text-nowrap">@order.OrderDate.ToString("dd MMMM yyyy, HH:mm")</strong>
+                                
+                                @if (order.Status == "Beklemede")
+                                {
+                                    <span class="badge bg-warning text-dark py-2 px-3 rounded-pill">@order.Status</span>
+                                }
+                                else if (order.Status == "Tamamlandı" || order.Status == "Teslim Edildi")
+                                {
+                                    <span class="badge bg-success py-2 px-3 rounded-pill">@order.Status</span>
+                                }
+                                else if (order.Status == "İptal Edildi")
+                                {
+                                    <span class="badge bg-danger py-2 px-3 rounded-pill">@order.Status</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary py-2 px-3 rounded-pill">@order.Status</span>
+                                }
+                            </div>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th scope="col" class="ps-4">Ürün</th>
+                                            <th scope="col" class="text-center">Fiyat</th>
+                                            <th scope="col" class="text-center">Adet</th>
+                                            <th scope="col" class="text-end pe-4">Toplam</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @if(order.OrderItems != null)
+                                        {
+                                            foreach (var item in order.OrderItems)
+                                            {
+                                                <tr>
+                                                    <td class="ps-4">
+                                                        <div class="d-flex align-items-center py-2">
+                                                            @if (!string.IsNullOrEmpty(item.Product?.ProductImages?.FirstOrDefault()?.ImageUrl))
+                                                            {
+                                                                <img src="@item.Product.ImageUrl" class="img-thumbnail me-3 border-0 shadow-sm" style="width: 50px; height: 50px; object-fit: cover;" alt="@item.Product?.Name">
+                                                            }
+                                                            else
+                                                            {
+                                                                <div class="bg-light text-muted d-flex align-items-center justify-content-center me-3 rounded shadow-sm" style="width: 50px; height: 50px;">
+                                                                    <i class="bi bi-image"></i>
+                                                                </div>
+                                                            }
+                                                            <div>
+                                                                <h6 class="mb-0 text-truncate" style="max-width: 250px;">
+                                                                    <a asp-controller="Products" asp-action="Details" asp-route-id="@item.ProductId" class="text-decoration-none text-dark">
+                                                                        @(item.Product?.Name ?? "Bilinmeyen Ürün")
+                                                                    </a>
+                                                                </h6>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td class="text-center text-nowrap text-muted">@item.Price.ToString("C")</td>
+                                                    <td class="text-center">
+                                                        <span class="badge bg-light text-dark border px-2 py-1">@item.Quantity</span>
+                                                    </td>
+                                                    <td class="text-end pe-4 fw-bold">@((item.Quantity * item.Price).ToString("C"))</td>
+                                                </tr>
+                                            }
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-light py-3 px-4">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <a asp-action="Confirmation" asp-route-id="@order.Id" class="btn btn-outline-primary btn-sm">
+                                    Sipariş Detayı
+                                </a>
+                                <div>
+                                    <span class="text-muted me-2">Sipariş Toplamı:</span>
+                                    <span class="fs-4 fw-bold text-primary">@order.TotalPrice.ToString("C")</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

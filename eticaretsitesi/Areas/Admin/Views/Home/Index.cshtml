@@ -1,0 +1,194 @@
+@using eticaretsitesi.Services.Interfaces
+@inject IOrderService OrderService
+@inject IProductService ProductService
+@inject IUserService UserService
+@inject ICategoryService CategoryService
+
+@{
+    ViewData["Title"] = "Dashboard";
+
+    var orders = await OrderService.GetAllOrdersAsync();
+    var products = await ProductService.GetAllProductsAsync();
+    var users = await UserService.GetAllUsersAsync();
+    var categories = await CategoryService.GetAllCategoriesAsync();
+
+    var pendingOrders = orders.Count(o => o.Status == "Bekliyor" || o.Status == "Hazırlanıyor");
+    var totalRevenue = orders.SelectMany(o => o.OrderItems ?? new List<eticaretsitesi.Models.OrderItem>())
+                             .Sum(oi => oi.Price * oi.Quantity);
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="fw-bold mb-1" style="color: #2b3674;">E-Ticaret Komuta Merkezi</h2>
+        <p class="text-secondary">Sisteminiz son derece sağlıklı ve tüm veriler güncel olarak listeleniyor.</p>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <!-- Toplam Gelir -->
+    <div class="col-xl-3 col-md-6">
+        <div class="card border-0 h-100 p-3">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-secondary mb-1 small text-uppercase fw-bold">Toplam Ciro</p>
+                        <h3 class="fw-bold mb-0" style="color: #2b3674;">@totalRevenue.ToString("C")</h3>
+                    </div>
+                    <div class="bg-success bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                        <i class="bi bi-currency-dollar fs-4 text-success"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toplam Sipariş Kartı -->
+    <div class="col-xl-3 col-md-6">
+        <div class="card border-0 h-100 p-3">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-secondary mb-1 small text-uppercase fw-bold">Toplam Siparişler</p>
+                        <h3 class="fw-bold mb-0" style="color: #2b3674;">@orders.Count()</h3>
+                    </div>
+                    <div class="bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                        <i class="bi bi-cart-check fs-4 text-primary"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Aktif Ürün Kartı -->
+    <div class="col-xl-3 col-md-6">
+        <div class="card border-0 h-100 p-3">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-secondary mb-1 small text-uppercase fw-bold">Aktif Ürünler</p>
+                        <h3 class="fw-bold mb-0" style="color: #2b3674;">@products.Count()</h3>
+                    </div>
+                    <div class="bg-warning bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                        <i class="bi bi-box-seam fs-4 text-warning"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Müşteri Kartı -->
+    <div class="col-xl-3 col-md-6">
+        <div class="card border-0 h-100 p-3">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <p class="text-secondary mb-1 small text-uppercase fw-bold">Kayıtlı Müşteriler</p>
+                        <h3 class="fw-bold mb-0" style="color: #2b3674;">@users.Count()</h3>
+                    </div>
+                    <div class="bg-danger bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                        <i class="bi bi-people fs-4 text-danger"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <!-- Gelir Grafiği (Mock Data over days) -->
+    <div class="col-lg-8 mb-4 mb-lg-0">
+        <div class="card h-100 p-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 fw-bold">Satış Performansı (7 Gün)</h5>
+                <button class="btn btn-sm btn-light rounded-circle"><i class="bi bi-three-dots"></i></button>
+            </div>
+            <div class="card-body">
+                <canvas id="salesChart" height="100"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Son Aktiviteler -->
+    <div class="col-lg-4">
+        <div class="card h-100 p-3">
+            <div class="card-header">
+                <h5 class="mb-0 fw-bold">Sistem Özeti</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-4">
+                    <div class="bg-warning bg-opacity-10 rounded p-3 me-3 text-warning">
+                        <i class="bi bi-hourglass-split fs-4"></i>
+                    </div>
+                    <div>
+                        <h6 class="mb-1 fw-bold">Bekleyen Sipariş</h6>
+                        <span class="text-muted small">@pendingOrders adet aksiyon bekleyen siparişiniz var.</span>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center mb-4">
+                    <div class="bg-info bg-opacity-10 rounded p-3 me-3 text-info">
+                        <i class="bi bi-tags fs-4"></i>
+                    </div>
+                    <div>
+                        <h6 class="mb-1 fw-bold">Kategori Dağılımı</h6>
+                        <span class="text-muted small">@categories.Count() farklı kategoride ürünler sergileniyor.</span>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center">
+                    <div class="bg-success bg-opacity-10 rounded p-3 me-3 text-success">
+                        <i class="bi bi-shield-check fs-4"></i>
+                    </div>
+                    <div>
+                        <h6 class="mb-1 fw-bold">Güvenlik Durumu</h6>
+                        <span class="text-muted small">Sistem güncel. Veritabanı bağlantısı stabil.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const ctx = document.getElementById('salesChart').getContext('2d');
+        
+        // Gradient for chart
+        let gradient = ctx.createLinearGradient(0, 0, 0, 400);
+        gradient.addColorStop(0, 'rgba(67, 24, 255, 0.5)');   
+        gradient.addColorStop(1, 'rgba(67, 24, 255, 0)');
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'],
+                datasets: [{
+                    label: 'Günlük Ciro (₺)',
+                    data: [1200, 1900, 1500, 2200, 1800, 3200, 2800],
+                    borderColor: '#4318FF',
+                    backgroundColor: gradient,
+                    borderWidth: 3,
+                    pointBackgroundColor: '#fff',
+                    pointBorderColor: '#4318FF',
+                    pointBorderWidth: 2,
+                    pointRadius: 4,
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { borderDash: [5, 5], color: '#e9ecef', drawBorder: false }
+                    },
+                    x: {
+                        grid: { display: false, drawBorder: false }
+                    }
+                }
+            }
+        });
+    });
+</script>

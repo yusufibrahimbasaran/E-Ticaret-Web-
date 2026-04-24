@@ -1,0 +1,346 @@
+@model IEnumerable<eticaretsitesi.Models.Product>
+
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+@if (User.IsInRole("Admin"))
+{
+    <div class="container py-5 mt-5">
+        <div class="row align-items-center justify-content-center min-vh-50">
+            <div class="col-lg-8 text-center" data-aos="zoom-in">
+                <div class="admin-welcome-card p-5 rounded-5 shadow-lg bg-white border-0 position-relative overflow-hidden" style="border: 2px solid #9E48E5 !important;">
+                    <!-- Modern Background Decorative Element -->
+                    <div class="position-absolute top-0 end-0 mt-n5 me-n5 bg-primary opacity-10 rounded-circle" style="width: 200px; height: 200px; background-color: #9E48E5 !important; filter: blur(50px); pointer-events: none;"></div>
+                    <div class="position-absolute bottom-0 start-0 mb-n5 ms-n5 bg-info opacity-10 rounded-circle" style="width: 150px; height: 150px; filter: blur(40px); pointer-events: none;"></div>
+                    
+                    <div class="mb-4 position-relative">
+                        <div class="d-inline-flex align-items-center justify-content-center bg-light rounded-circle shadow-sm" style="width: 100px; height: 100px;">
+                            <i class="bi bi-shield-lock-fill text-primary" style="font-size: 3.5rem; color: #9E48E5 !important;"></i>
+                        </div>
+                    </div>
+                    
+                    <h1 class="display-3 fw-bold mb-3 position-relative" style="color: #2b3674;">n<span style="color: #9E48E5;">e</span>xa <span style="font-weight: 300;">Panel</span></h1>
+                    <p class="lead text-muted mb-5 mx-auto position-relative" style="max-width: 600px; font-weight: 500;">
+                        Hoş geldiniz, Yönetici. Platformun tüm kontrolleri ve verileri şuan sizin yönetiminizde.
+                    </p>
+                    
+                    <div class="d-flex flex-column flex-md-row gap-3 justify-content-center position-relative">
+                        <a asp-area="Admin" asp-controller="Home" asp-action="Index" class="btn btn-primary btn-lg rounded-pill px-5 py-3 shadow-lg fw-bold border-0 transition-up" style="background: linear-gradient(135deg, #9E48E5 0%, #6f42c1 100%); color: white !important;">
+                            <i class="bi bi-grid-1x2-fill me-2"></i> Yönetim Paneline Git
+                        </a>
+                        <a asp-controller="Products" asp-action="Index" class="btn btn-outline-dark btn-lg rounded-pill px-5 py-3 border-2 fw-bold transition-up" style="border-color: #9E48E5; color: #9E48E5;">
+                            <i class="bi bi-eye me-2"></i> Kataloğu Gözden Geçir
+                        </a>
+                    </div>
+                    
+                    <div class="mt-5 pt-4 border-top border-light">
+                        <div class="row g-4 text-start">
+                            <div class="col-md-4 text-center">
+                                <h4 class="fw-bold mb-1 text-primary" style="color: #9E48E5 !important;">Kontrol</h4>
+                                <p class="small text-muted mb-0">Tüm yetkiler elinizin altında.</p>
+                            </div>
+                            <div class="col-md-4 text-center border-start border-light d-none d-md-block">
+                                <h4 class="fw-bold mb-1 text-primary" style="color: #9E48E5 !important;">Hız</h4>
+                                <p class="small text-muted mb-0">Anlık güncellemeler yapın.</p>
+                            </div>
+                            <div class="col-md-4 text-center border-start border-light d-none d-md-block">
+                                <h4 class="fw-bold mb-1 text-primary" style="color: #9E48E5 !important;">Veri</h4>
+                                <p class="small text-muted mb-0">Performansı takip edin.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <!-- Hero Section -->
+    <div class="container-fluid px-0 mb-5">
+        <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            </div>
+            <div class="carousel-inner shadow-lg" style="border-radius: 24px; overflow: hidden;">
+                
+                <!-- Slide 1: Tech Minimalist (Left Aligned) -->
+                <div class="carousel-item active">
+                    <div class="ad-slide d-flex align-items-center" style="background-image: url('/images/ads/ad1.png');">
+                        <div class="container">
+                            <div class="col-lg-6 px-4 px-lg-5" data-aos="fade-right">
+                                <span class="badge bg-primary px-3 py-2 rounded-pill mb-3 fw-bold shadow-sm">Gelecek Burada</span>
+                                <h2 class="display-4 fw-bolder text-white mb-3" style="text-shadow: 2px 2px 10px rgba(0,0,0,0.5);">Yüksek Performans<br/><span class="text-info">Şık Tasarım</span></h2>
+                                <p class="text-light lead mb-4" style="text-shadow: 1px 1px 5px rgba(0,0,0,0.5);">Yeni nesil Nexa laptop serisini keşfedin.</p>
+                                <a asp-controller="Products" asp-action="Index" asp-route-categoryId="9" class="btn btn-primary btn-lg rounded-pill px-5 py-3 shadow-lg fw-bold transition-up">
+                                    Hemen İncele <i class="bi bi-arrow-right ms-2"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2: Urban Fashion (Center Aligned with Glassmorphism) -->
+                <div class="carousel-item">
+                    <div class="ad-slide d-flex align-items-center justify-content-center text-center" style="background-image: url('/images/ads/ad2.png');">
+                        <div class="glass-caption p-5 rounded-4 mx-3" style="max-width: 700px; backdrop-filter: blur(10px); background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.3);">
+                            <span class="badge bg-danger px-3 py-2 rounded-pill mb-3 fw-bold shadow-sm">Kış Sezonu</span>
+                            <h2 class="display-4 fw-bolder text-white mb-3">Tarzını <span style="color: #ffde59;">Konuştur</span></h2>
+                            <p class="text-white lead mb-4">Şehir stilini yansıtan en özel koleksiyonlar Nexa'da.</p>
+                            <a asp-controller="Products" asp-action="Index" asp-route-categoryId="2" class="btn btn-light btn-lg rounded-pill px-5 py-3 shadow-lg fw-bold transition-up text-danger">
+                                Koleksiyonu Gör <i class="bi bi-bag-check ms-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3: Smart Home (Right Aligned) -->
+                <div class="carousel-item">
+                    <div class="ad-slide d-flex align-items-center justify-content-end" style="background-image: url('/images/ads/ad3.png');">
+                        <div class="container">
+                            <div class="row justify-content-end">
+                                <div class="col-lg-6 text-center text-lg-end px-4 px-lg-5">
+                                    <span class="badge bg-success px-3 py-2 rounded-pill mb-3 fw-bold shadow-sm">Konforlu Yaşam</span>
+                                    <h2 class="display-4 fw-bolder text-dark mb-3">Akıllı Ev <br/><span class="text-success">Akıllı Tercih</span></h2>
+                                    <p class="text-dark lead mb-4 fw-medium">Evinizi teknolojiyle donatın, hayatınızı kolaylaştırın.</p>
+                                    <a asp-controller="Products" asp-action="Index" asp-route-categoryId="5" class="btn btn-success btn-lg rounded-pill px-5 py-3 shadow-lg fw-bold transition-up">
+                                        Dünyanı Değiştir <i class="bi bi-house-heart ms-2"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- Controls -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev" style="width: 5%;">
+                <span class="carousel-control-prev-icon p-4 rounded-circle" aria-hidden="true" style="background-color: rgba(0,0,0,0.3);"></span>
+                <span class="visually-hidden">Önceki</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next" style="width: 5%;">
+                <span class="carousel-control-next-icon p-4 rounded-circle" aria-hidden="true" style="background-color: rgba(0,0,0,0.3);"></span>
+                <span class="visually-hidden">Sonraki</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Featured Products -->
+    <div class="d-flex justify-content-between align-items-center mb-5 mt-5">
+        <div class="position-relative">
+            <h3 class="mb-1 fw-bold display-6" style="color: #2b3674; letter-spacing: -1px;">
+                Öne Çıkan <span style="color: #9E48E5;">Ürünler</span>
+            </h3>
+            <div class="bg-primary rounded-pill" style="height: 4px; width: 60px; background-color: #9E48E5 !important;"></div>
+        </div>
+        <a asp-controller="Products" asp-action="Index" class="btn btn-link text-decoration-none fw-bold p-0 transition-up" style="color: #9E48E5;">
+            Tüm Koleksiyonu Keşfet <i class="bi bi-arrow-right-short fs-4"></i>
+        </a>
+    </div>
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4 mb-5 pb-5">
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var item in Model.Take(8))
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0 product-card hover-up" style="border-radius: 15px;">
+                        <div class="position-relative overflow-hidden" style="border-top-left-radius: 15px; border-top-right-radius: 15px;">
+                            @{
+                                var imageUrl = !string.IsNullOrEmpty(item.ImageUrl) 
+                                    ? item.ImageUrl 
+                                    : item.ProductImages?.FirstOrDefault()?.ImageUrl;
+                            }
+                            @if (!string.IsNullOrEmpty(imageUrl))
+                            {
+                                <img src="@imageUrl" class="card-img-top hover-scale" alt="@item.Name" style="height: 250px; object-fit: cover;">
+                            }
+                            else
+                            {
+                                <div class="bg-light text-muted d-flex align-items-center justify-content-center card-img-top" style="height: 250px;">
+                                    <i class="bi bi-laptop" style="font-size: 4rem;"></i>
+                                </div>
+                            }
+                            
+                            <!-- Favori Butonu -->
+                            <button class="btn btn-light btn-sm rounded-circle position-absolute top-0 end-0 m-3 shadow-sm btn-favorite z-3 d-flex align-items-center justify-content-center" data-product-id="@item.Id" style="width: 35px; height: 35px; z-index: 15;">
+                                <i class="bi bi-heart fs-5 text-muted transition-all"></i>
+                            </button>
+
+                            @if (item.Stock < 5 && item.Stock > 0)
+                            {
+                                <span class="badge bg-danger position-absolute top-0 start-0 m-3 px-3 py-2 shadow rounded-pill">Son Fırsat!</span>
+                            }
+                            
+                            <div class="position-absolute bottom-0 start-0 w-100 p-3 bg-gradient-dark text-white d-flex justify-content-between align-items-center" style="background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0));">
+                                <span class="fs-5 fw-bold text-white">@item.Price.ToString("C")</span>
+                            </div>
+                        </div>
+                        
+                        <div class="card-body d-flex flex-column pt-4 p-3">
+                            <div class="text-primary small fw-bold mb-1 text-uppercase">
+                                @(item.Brand?.Name ?? "ÖNE ÇIKAN") 
+                            </div>
+                            <h5 class="card-title mb-3 fw-bold">
+                                <a asp-controller="Products" asp-action="Details" asp-route-id="@item.Id" class="text-decoration-none text-dark stretched-link">
+                                    @((item.Name ?? "").Length > 40 ? item.Name!.Substring(0, 40) + "..." : item.Name)
+                                </a>
+                            </h5>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center py-5">
+                <h5 class="text-muted">Yakında harika ürünlerle karşınızdayız!</h5>
+            </div>
+        }
+    </div>
+
+    <!-- Premium Features Section -->
+    <div class="row g-4 text-center mb-5 mt-5 px-3">
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="premium-feature-card h-100 position-relative overflow-hidden">
+                <div class="glow-on-hover"></div>
+                <div class="card-content p-5">
+                    <div class="feature-icon-wrapper mb-4">
+                        <i class="bi bi-truck floating-icon"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3 title-gradient">Aynı Gün Kargo</h4>
+                    <p class="feature-text">15:00'dan önce verilen <br/> siparişlerinizde ışık hızında teslimat.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="premium-feature-card h-100 position-relative overflow-hidden">
+                <div class="glow-on-hover"></div>
+                <div class="card-content p-5">
+                    <div class="feature-icon-wrapper mb-4">
+                        <i class="bi bi-shield-check floating-icon"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3 title-gradient">Güvenli Alışveriş</h4>
+                    <p class="feature-text">SSL korumalı katmanlar ile <br/> uçtan uca şifreli ve huzurlu ödeme.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="premium-feature-card h-100 position-relative overflow-hidden">
+                <div class="glow-on-hover"></div>
+                <div class="card-content p-5">
+                    <div class="feature-icon-wrapper mb-4">
+                        <i class="bi bi-arrow-clockwise floating-icon"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3 title-gradient">Esnek İade</h4>
+                    <p class="feature-text">14 gün içerisinde zahmetsiz <br/> ve tam güvenceli iade konforu.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<style>
+    @@keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+        100% { transform: translateY(0px); }
+    }
+    body { background-color: #fcfcfc; }
+    .hover-up { transition: transform 0.3s, box-shadow 0.3s; }
+    .hover-up:hover { transform: translateY(-10px); box-shadow: 0 1rem 3rem rgba(0,0,0,0.15) !important; }
+    .hover-scale { transition: transform 0.5s; }
+    .hover-scale:hover { transform: scale(1.1); }
+    .admin-welcome-card {
+        background: #ffffff;
+        border: 1px solid rgba(158, 72, 229, 0.1);
+        transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+    .admin-welcome-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 2rem 5rem rgba(158, 72, 229, 0.15) !important;
+    }
+    
+    /* Premium Feature Cards */
+    .premium-feature-card {
+        background: #ffffff;
+        border-radius: 30px;
+        transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+        border: 1px solid rgba(0,0,0,0.03);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+        z-index: 1;
+    }
+    
+    .premium-feature-card:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 25px 50px -12px rgba(158, 72, 229, 0.15);
+        border-color: rgba(158, 72, 229, 0.2);
+    }
+    
+    .glow-on-hover {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        background: radial-gradient(circle at center, rgba(158, 72, 229, 0.1) 0%, transparent 70%);
+        opacity: 0;
+        transition: opacity 0.5s ease;
+        pointer-events: none;
+        z-index: -1;
+    }
+    
+    .premium-feature-card:hover .glow-on-hover {
+        opacity: 1;
+    }
+    
+    .feature-icon-wrapper {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, rgba(158, 72, 229, 0.1) 0%, rgba(158, 72, 229, 0.02) 100%);
+        border-radius: 24px;
+        transition: all 0.5s ease;
+    }
+    
+    .premium-feature-card:hover .feature-icon-wrapper {
+        transform: rotate(10deg) scale(1.1);
+        background: linear-gradient(135deg, #9E48E5 0%, #6f42c1 100%);
+    }
+    
+    .floating-icon {
+        font-size: 2.2rem;
+        color: #9E48E5;
+        transition: all 0.5s ease;
+    }
+    
+    .premium-feature-card:hover .floating-icon {
+        color: #ffffff;
+    }
+    
+    .title-gradient {
+        color: #2b3674;
+        font-size: 1.4rem;
+        letter-spacing: -0.5px;
+    }
+    
+    .feature-text {
+        color: #64748b;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        font-weight: 500;
+    }
+
+    .min-vh-50 { min-height: 50vh; }
+    .transition-up { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .transition-up:hover { transform: translateY(-3px); }
+</style>

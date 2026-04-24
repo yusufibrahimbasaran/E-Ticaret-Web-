@@ -1,0 +1,110 @@
+@model eticaretsitesi.Models.Cart
+@{
+    ViewData["Title"] = "Ödeme Adımı";
+}
+
+<div class="container mt-5 mb-5">
+    <div class="row">
+        <!-- Sol Taraf: Ödeme & Teslimat Formu -->
+        <div class="col-lg-7 mb-4">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header bg-dark text-white p-4">
+                    <h5 class="mb-0 fw-bold"><i class="bi bi-credit-card me-2"></i>Ödeme Bilgileri</h5>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    <form asp-controller="Orders" asp-action="Checkout" method="post">
+                        
+                        <h6 class="text-uppercase text-muted fw-bold mb-3 small">Teslimat Adresi</h6>
+                        <div class="mb-4">
+                            <textarea class="form-control form-control-lg bg-light border-0" id="shippingAddress" name="shippingAddress" rows="3" required placeholder="Açık adres, sokak, mahalle, ilçe, il bildirin..."></textarea>
+                        </div>
+
+                        <hr class="mb-4 text-muted">
+
+                        <h6 class="text-uppercase text-muted fw-bold mb-3 small">Kredi Yada Banka Kartı</h6>
+                        
+                        <div class="mb-3">
+                            <label for="cardName" class="form-label fw-semibold">Kart Üzerindeki İsim</label>
+                            <input type="text" class="form-control form-control-lg bg-light border-0" id="cardName" name="cardName" required placeholder="Ad Soyad" />
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="cardNumber" class="form-label fw-semibold">Kart Numarası</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-0"><i class="bi bi-credit-card-2-front"></i></span>
+                                <input type="text" class="form-control form-control-lg bg-light border-0" id="cardNumber" name="cardNumber" required placeholder="0000 0000 0000 0000" maxlength="19" />
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="expiry" class="form-label fw-semibold">Son Kullanma (AA/YY)</label>
+                                <input type="text" class="form-control form-control-lg bg-light border-0" id="expiry" name="expiry" required placeholder="MM/YY" maxlength="5" />
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="cvv" class="form-label fw-semibold">Güvenlik Kodu (CVV)</label>
+                                <input type="text" class="form-control form-control-lg bg-light border-0" id="cvv" name="cvv" required placeholder="123" maxlength="4" />
+                            </div>
+                        </div>
+                        
+                        <div class="mt-5">
+                            <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill py-3 fw-bold shadow">
+                                <i class="bi bi-shield-check me-1"></i> Siparişi Onayla ve Öde
+                            </button>
+                        </div>
+                        <div class="text-center mt-3 small text-muted">
+                            <i class="bi bi-lock-fill text-success"></i> Kart bilgileriniz 256-bit SSL ile şifrelenir.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sağ Taraf: Sipariş Özeti -->
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-lg bg-light rounded-4">
+                <div class="card-body p-4 p-md-5">
+                    <h5 class="fw-bold mb-4">Sipariş Özeti</h5>
+                    
+                    <ul class="list-group list-group-flush bg-transparent mb-4">
+                        @foreach (var item in Model?.CartItems ?? new List<eticaretsitesi.Models.CartItem>())
+                        {
+                            <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent px-0 py-3 border-bottom border-secondary-subtle">
+                                <div class="d-flex align-items-center">
+                                    <span class="badge bg-secondary rounded-circle me-3">@item.Quantity</span>
+                                    <span class="fw-semibold text-truncate" style="max-width: 150px;" title="@item.Product?.Name">@(item.Product?.Name)</span>
+                                </div>
+                                <span class="fw-bold">@((item.Quantity * (item.Product?.Price ?? 0)).ToString("C"))</span>
+                            </li>
+                        }
+                    </ul>
+
+                    @{
+                        decimal subtotal = Model?.CartItems?.Sum(c => c.Quantity * (c.Product?.Price ?? 0)) ?? 0;
+                        decimal taxRate = 0.20m;
+                        decimal tax = subtotal * taxRate;
+                        decimal total = subtotal + tax;
+                    }
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Ara Toplam</span>
+                        <span class="fw-semibold">@subtotal.ToString("C")</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-3 border-bottom pb-3">
+                        <span class="text-muted">KDV (%20)</span>
+                        <span class="fw-semibold">@tax.ToString("C")</span>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="fw-bold fs-5">Genel Toplam</span>
+                        <span class="fw-bolder fs-3 text-primary">@total.ToString("C")</span>
+                    </div>
+
+                    <a asp-controller="Cart" asp-action="Index" class="text-decoration-none small fw-semibold text-muted d-block text-center mt-4">
+                        <i class="bi bi-arrow-left me-1"></i> Sepete Geri Dön
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

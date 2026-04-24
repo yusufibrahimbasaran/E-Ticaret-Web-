@@ -1,0 +1,144 @@
+@model eticaretsitesi.Models.Product
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="container mt-3 mb-5 pb-5">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index" class="text-decoration-none"><i class="bi bi-house"></i> Anasayfa</a></li>
+            <li class="breadcrumb-item"><a asp-controller="Products" asp-action="Index" class="text-decoration-none">Ürünler</a></li>
+            <li class="breadcrumb-item active" aria-current="page">@Model.Name</li>
+        </ol>
+    </nav>
+
+    <div class="row bg-white rounded-4 shadow-sm border-0 p-4 p-md-5">
+        <!-- Sol: Ürün Görseli -->
+        <div class="col-lg-5 mb-5 mb-lg-0 text-center">
+            <div class="position-relative overflow-hidden rounded-4 bg-light p-3" style="height: 400px; display: flex; align-items: center; justify-content: center;">
+                @{
+                    var imageUrl = !string.IsNullOrEmpty(Model.ImageUrl) 
+                        ? Model.ImageUrl 
+                        : Model.ProductImages?.FirstOrDefault()?.ImageUrl;
+                }
+                @if (!string.IsNullOrEmpty(imageUrl))
+                {
+                    <img src="@imageUrl" class="img-fluid rounded-3 shadow-sm" alt="@Model.Name" style="max-height: 100%; object-fit: contain;">
+                }
+                else
+                {
+                    <i class="bi bi-image text-muted" style="font-size: 8rem;"></i>
+                }
+                
+                @if (Model.Stock == 0)
+                {
+                    <div class="position-absolute w-100 h-100 top-0 start-0 d-flex align-items-center justify-content-center bg-white bg-opacity-75">
+                        <span class="badge bg-danger rounded-pill px-4 py-3 fs-5 shadow">STOKTA YOK</span>
+                    </div>
+                }
+            </div>
+            
+            <div class="mt-4 row g-2 justify-content-center">
+                <!-- Thumbnail bar if multiple images existed -->
+                <div class="col-3">
+                    <div class="border rounded p-1 cursor-pointer border-primary shadow-sm">
+                        @{
+                            var thumbUrl = !string.IsNullOrEmpty(Model.ImageUrl) 
+                                ? Model.ImageUrl 
+                                : Model.ProductImages?.FirstOrDefault()?.ImageUrl;
+                        }
+                        @if (!string.IsNullOrEmpty(thumbUrl))
+                        {
+                            <img src="@thumbUrl" class="img-fluid rounded" alt="...">
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sağ: Ürün Detayları -->
+        <div class="col-lg-7 ps-lg-5">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+                <div class="badge bg-primary rounded-pill px-3 py-2 fw-semibold">@Model.Category?.Name</div>
+                <div class="text-muted"><i class="bi bi-share cursor-pointer"></i></div>
+            </div>
+            
+            <h1 class="fw-bolder mb-3" style="font-size: 2.2rem; color: #2c3e50;">@Model.Name</h1>
+            
+            <div class="d-flex align-items-center mb-4">
+                <div class="text-warning me-2 fs-5">
+                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+                </div>
+                <span class="text-muted small">(128 Değerlendirme)</span>
+                <span class="mx-3 text-muted">|</span>
+                <span class="text-muted small">Marka: <strong class="text-dark">@(Model.Brand?.Name ?? "-")</strong></span>
+            </div>
+
+            <div class="mb-4">
+                <h2 class="fw-bolder text-primary mb-0" style="font-size: 2.5rem;">@Model.Price.ToString("C")</h2>
+                <span class="text-success small fw-bold"><i class="bi bi-truck me-1"></i>Ücretsiz Kargo</span>
+            </div>
+
+            <div class="card bg-light border-0 rounded-4 mb-4">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3">Ürün Özellikleri</h5>
+                    <p class="text-secondary mb-0" style="line-height: 1.8;">
+                        @(string.IsNullOrEmpty(Model.Description) ? "Bu ürün için özel bir açıklama eklenmemiştir. Stok sınırları ile özel satışa sunulmuştur." : Model.Description)
+                    </p>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center mb-4 pb-2 border-bottom">
+                <div class="me-4">
+                    <label class="form-label text-muted fw-bold small text-uppercase">Stok Durumu</label>
+                    <div class="d-flex align-items-center">
+                        @if (Model.Stock > 10)
+                        {
+                            <i class="bi bi-circle-fill text-success small me-2"></i> <span>Stokta Var (@Model.Stock adet)</span>
+                        }
+                        else if (Model.Stock > 0)
+                        {
+                            <i class="bi bi-circle-fill text-warning small me-2"></i> <span class="fw-bold text-warning">Son @Model.Stock ürün!</span>
+                        }
+                        else
+                        {
+                            <i class="bi bi-circle-fill text-danger small me-2"></i> <span>Tükendi</span>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <form asp-controller="Cart" asp-action="Add" method="post" class="mt-4">
+                <input type="hidden" name="productId" value="@Model.Id" />
+                <div class="row g-3 align-items-center">
+                    <div class="col-md-3 col-sm-4">
+                        <div class="input-group input-group-lg shadow-sm w-100">
+                            <span class="input-group-text bg-white fw-bold">Adet</span>
+                            <input type="number" name="quantity" class="form-control text-center bg-white border-start-0" value="1" min="1" max="@Model.Stock" @(Model.Stock == 0 ? "disabled" : "") />
+                        </div>
+                    </div>
+                    <div class="col-md-9 col-sm-8">
+                        @if (Model.Stock > 0)
+                        {
+                            <button type="submit" class="btn btn-primary btn-lg w-100 shadow rounded-pill py-3 fw-bold" style="transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
+                                <i class="bi bi-cart-plus me-2"></i> Sepete Ekle
+                            </button>
+                        }
+                        else
+                        {
+                            <button type="button" class="btn btn-secondary btn-lg w-100 rounded-pill py-3 fw-bold disabled">
+                                Stokta Yok
+                            </button>
+                        }
+                    </div>
+                </div>
+            </form>
+            
+            <div class="mt-4 text-center">
+                <small class="text-muted"><i class="bi bi-shield-check text-success me-1"></i> Orijinal Ürün & Güvenli Alışveriş Garantisi</small>
+            </div>
+        </div>
+    </div>
+</div>

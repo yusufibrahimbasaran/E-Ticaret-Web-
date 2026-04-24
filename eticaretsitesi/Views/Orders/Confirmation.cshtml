@@ -1,0 +1,72 @@
+@model eticaretsitesi.Models.Order
+
+@{
+    ViewData["Title"] = "Sipariş Özeti";
+}
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="text-center mb-5">
+                <div class="display-1 text-success mb-3">
+                    <i class="bi bi-check-circle-fill"></i>
+                </div>
+                <h2 class="fw-bold text-success mb-2">Teşekkürler, Siparişiniz Alındı!</h2>
+                <p class="text-muted fs-5">Sipariş numaranız: <strong>#@Model.Id.ToString("D6")</strong></p>
+                <p class="text-muted">Siparişinizin durumunu "Siparişlerim" sayfasından takip edebilirsiniz.</p>
+            </div>
+
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden mb-4">
+                <div class="card-header bg-primary text-white py-3 px-4">
+                    <h5 class="mb-0"><i class="bi bi-receipt"></i> Sipariş Detayları</h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row mb-4">
+                        <div class="col-sm-6 mb-3 mb-sm-0">
+                            <h6 class="text-muted fw-bold border-bottom pb-2">Sipariş Tarihi</h6>
+                            <p class="mb-0 fs-5">@Model.OrderDate.ToString("dd MMMM yyyy")</p>
+                            <p class="text-muted small">@Model.OrderDate.ToString("HH:mm")</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <h6 class="text-muted fw-bold border-bottom pb-2">Sipariş Durumu</h6>
+                            <div class="mt-2">
+                                <span class="badge bg-warning text-dark py-2 px-3 fs-6 rounded-pill">
+                                    <i class="bi bi-hourglass-split"></i> @Model.Status
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h6 class="text-muted fw-bold border-bottom pb-2 mb-3">Satın Alınan Ürünler</h6>
+                    <ul class="list-group list-group-flush mb-4">
+                        @if(Model.OrderItems != null)
+                        {
+                            foreach (var item in Model.OrderItems)
+                            {
+                                <li class="list-group-item px-0 py-3 d-flex justify-content-between align-items-center">
+                                    <div class="d-flex align-items-center">
+                                        <span class="badge bg-secondary rounded-pill me-3 px-3 py-2">@item.Quantity x</span>
+                                        <div>
+                                            <h6 class="mb-0">@(item.Product?.Name ?? "Bilinmeyen Ürün")</h6>
+                                            <small class="text-muted">Birim: @item.Price.ToString("C")</small>
+                                        </div>
+                                    </div>
+                                    <span class="fw-bold text-nowrap ms-3">@((item.Quantity * item.Price).ToString("C"))</span>
+                                </li>
+                            }
+                        }
+                    </ul>
+
+                    <div class="bg-light p-4 rounded-3 text-end">
+                        <h4 class="mb-0 text-muted">Genel Toplam</h4>
+                        <h1 class="display-5 fw-bold text-primary mt-2">@Model.TotalPrice.ToString("C")</h1>
+                    </div>
+                </div>
+                <div class="card-footer bg-white border-top-0 py-4 px-4 text-center">
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary px-4 py-2 me-2">Ana Sayfaya Dön</a>
+                    <a asp-action="Index" class="btn btn-primary px-4 py-2 shadow-sm">Tüm Siparişlerim</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

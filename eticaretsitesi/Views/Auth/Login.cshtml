@@ -1,0 +1,60 @@
+@model eticaretsitesi.Models.User
+@{
+    ViewData["Title"] = "Giriş Yap";
+}
+
+<div class="row justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="col-md-6 col-lg-4">
+        <div class="auth-card p-4 p-lg-5 shadow-lg border-0 bg-white" style="border-radius: 24px; animation: slideInUp 0.6s ease-out;">
+            <div class="text-center mb-4">
+                <h2 class="fw-bolder logo-text mb-1" style="font-size: 3rem;">n<span style="color: #9E48E5;">e</span>xa</h2>
+                <p class="text-muted fw-medium">Güvenli alışveriş için giriş yapın</p>
+            </div>
+
+            <form asp-controller="Auth" asp-action="Login" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3 small"></div>
+
+                <div class="form-floating mb-3">
+                    <input type="email" class="form-control rounded-pill px-4 border-0 bg-light" id="email" name="email" placeholder="name@example.com" required style="height: 60px;">
+                    <label for="email" class="px-4">E-Posta Adresi</label>
+                </div>
+
+                <div class="form-floating mb-2">
+                    <input type="password" class="form-control rounded-pill px-4 border-0 bg-light" id="password" name="password" placeholder="Şifre" required style="height: 60px;">
+                    <label for="password" class="px-4">Şifre</label>
+                </div>
+
+                <div class="d-flex justify-content-end mb-4">
+                    <a href="#" class="text-decoration-none small fw-bold" style="color: #9E48E5;">Şifremi Unuttum</a>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary btn-lg rounded-pill fw-bold py-3 shadow-sm transition-up" style="background-color: #9E48E5; border: none;">
+                        Giriş Yap <i class="bi bi-arrow-right ms-2"></i>
+                    </button>
+                </div>
+            </form>
+
+            <div class="text-center mt-5">
+                <p class="text-muted small">Henüz üye değil misiniz? 
+                    <a asp-controller="Auth" asp-action="Register" class="fw-bold text-decoration-none" style="color: #9E48E5;">Hesap Oluştur</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    @@keyframes slideInUp {
+        from { transform: translateY(30px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+    .auth-card {
+        box-shadow: 0 20px 60px rgba(158, 72, 229, 0.1) !important;
+    }
+    .form-control:focus {
+        background-color: #fff !important;
+        box-shadow: 0 0 0 0.25rem rgba(158, 72, 229, 0.1) !important;
+        border: 1px solid rgba(158, 72, 229, 0.5) !important;
+    }
+</style>

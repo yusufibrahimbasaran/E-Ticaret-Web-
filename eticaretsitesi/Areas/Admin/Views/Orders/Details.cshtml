@@ -1,0 +1,112 @@
+@model eticaretsitesi.DTOs.OrderDto
+@{
+    ViewData["Title"] = "Sipariş Detayı";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0 text-gray-800"><i class="bi bi-receipt me-2 text-primary"></i>Sipariş #@Model.Id.ToString("D6")</h4>
+    <a asp-action="Index" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i> Listeye Dön</a>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card shadow border-0 mb-4">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                <h6 class="m-0 font-weight-bold text-dark">Sipariş Edilen Ürünler</h6>
+                <span class="badge bg-light text-dark border">@Model.OrderDate.ToString("dd MMMM yyyy HH:mm")</span>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-4">Ürün</th>
+                                <th class="text-center">Birim Fiyat</th>
+                                <th class="text-center">Adet</th>
+                                <th class="text-end pe-4">Toplam</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if(Model.OrderItems != null)
+                            {
+                                foreach (var item in Model.OrderItems)
+                                {
+                                    <tr>
+                                        <td class="ps-4">
+                                            <div class="fw-bold">@(item.ProductName ?? "Bilinmeyen Ürün")</div>
+                                            <div class="small text-muted">Ürün ID: @item.ProductId</div>
+                                        </td>
+                                        <td class="text-center">@item.UnitPrice.ToString("C")</td>
+                                        <td class="text-center">@item.Quantity</td>
+                                        <td class="text-end pe-4 fw-bold">@item.TotalPrice.ToString("C")</td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                        <tfoot class="table-light mt-2">
+                            <tr>
+                                <td colspan="3" class="text-end fw-bold py-3">Genel Toplam:</td>
+                                <td class="text-end pe-4 fw-bold fs-5 text-primary py-3">@Model.TotalAmount.ToString("C")</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card shadow border-0 mb-4">
+            <div class="card-header bg-white py-3">
+                <h6 class="m-0 font-weight-bold text-dark">Sipariş Durumu Yönetimi</h6>
+            </div>
+            <div class="card-body bg-light">
+                <div class="mb-4">
+                    <span class="text-muted d-block mb-2">Mevcut Durum:</span>
+                    @if (Model.OrderStatus == "Beklemede") { <span class="badge bg-warning text-dark fs-6 py-2 px-3 w-100">@Model.OrderStatus</span> }
+                    else if (Model.OrderStatus == "Tamamlandı" || Model.OrderStatus == "Teslim Edildi") { <span class="badge bg-success fs-6 py-2 px-3 w-100">@Model.OrderStatus</span> }
+                    else if (Model.OrderStatus == "İptal Edildi") { <span class="badge bg-danger fs-6 py-2 px-3 w-100">@Model.OrderStatus</span> }
+                    else { <span class="badge bg-info text-dark fs-6 py-2 px-3 w-100">@Model.OrderStatus</span> }
+                </div>
+                
+                <hr />
+                
+                <form asp-action="UpdateStatus" method="post">
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small text-muted">Durumu Güncelle</label>
+                        <select name="status" class="form-select">
+                            <option value="Beklemede" selected="@(Model.OrderStatus == "Beklemede")">Beklemede</option>
+                            <option value="Hazırlanıyor" selected="@(Model.OrderStatus == "Hazırlanıyor")">Hazırlanıyor</option>
+                            <option value="Kargoya Verildi" selected="@(Model.OrderStatus == "Kargoya Verildi")">Kargoya Verildi</option>
+                            <option value="Teslim Edildi" selected="@(Model.OrderStatus == "Teslim Edildi")">Teslim Edildi</option>
+                            <option value="Tamamlandı" selected="@(Model.OrderStatus == "Tamamlandı")">Tamamlandı</option>
+                            <option value="İptal Edildi" selected="@(Model.OrderStatus == "İptal Edildi")">İptal Edildi</option>
+                            <option value="İade Edildi" selected="@(Model.OrderStatus == "İade Edildi")">İade Edildi</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 shadow-sm"><i class="bi bi-save me-1"></i> Durumu Güncelle</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="card shadow border-0">
+            <div class="card-header bg-white py-3">
+                <h6 class="m-0 font-weight-bold text-dark">Müşteri Bilgileri</h6>
+            </div>
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 45px; height: 45px;">
+                        <i class="bi bi-person fs-5"></i>
+                    </div>
+                    <div>
+                        <h6 class="mb-0">@Model.UserFullName</h6>
+                        <small class="text-muted">Müşteri ID: #@Model.UserId</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    </div>
+</div>

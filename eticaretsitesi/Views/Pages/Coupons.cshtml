@@ -1,0 +1,81 @@
+@{
+    ViewData["Title"] = "İndirim Kuponlarım";
+}
+
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="fw-bold display-4 mb-3">Size Özel Fırsatlar 🎁</h1>
+        <p class="text-muted">Alışverişlerinizde kullanabileceğiniz aktif indirim kuponlarını aşağıda bulabilirsiniz.</p>
+    </div>
+
+    @if (User.Identity != null && User.Identity.IsAuthenticated)
+    {
+        <div class="row g-4">
+            <!-- Coupon 1 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm coupon-card position-relative overflow-hidden">
+                    <div class="card-body p-4 text-center">
+                        <div class="badge bg-primary px-3 py-2 rounded-pill mb-3">HOŞGELDİN25</div>
+                        <h2 class="fw-bold text-dark">%25 İndirim</h2>
+                        <p class="text-muted small">İlk alışverişinize özel net indirim fırsatı.</p>
+                        <div class="border-top pt-3 mt-3">
+                            <button class="btn btn-outline-primary btn-sm rounded-pill px-4 copy-btn">Kodu Kopyala</button>
+                        </div>
+                    </div>
+                    <div class="coupon-cutout top"></div>
+                    <div class="coupon-cutout bottom"></div>
+                </div>
+            </div>
+
+            <!-- Coupon 2 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm coupon-card position-relative overflow-hidden border-start border-4 border-success">
+                    <div class="card-body p-4 text-center">
+                        <div class="badge bg-success px-3 py-2 rounded-pill mb-3">KARGO BEDAVA</div>
+                        <h2 class="fw-bold text-dark">Ücretsiz Kargo</h2>
+                        <p class="text-muted small">500 TL ve üzeri tüm siparişlerinizde geçerli.</p>
+                        <div class="border-top pt-3 mt-3">
+                            <button class="btn btn-success btn-sm rounded-pill px-4">Aktif</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coupon 3 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm coupon-card position-relative overflow-hidden opacity-75 grayscale">
+                    <div class="card-body p-4 text-center text-muted">
+                        <div class="badge bg-secondary px-3 py-2 rounded-pill mb-3">YAZ50</div>
+                        <h2 class="fw-bold">50 TL İndirim</h2>
+                        <p class="small">Süresi dolmuş veya kullanılmış kupon.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <div class="p-5 rounded-4 bg-white shadow-sm border">
+                <i class="bi bi-ticket-perforated display-1 text-muted mb-4"></i>
+                <h4 class="fw-bold">Kuponlarınızı Görmek İçin Giriş Yapın</h4>
+                <p class="text-muted mb-4">Size özel indirimleri kaçırmamak için hesabınıza erişin veya yeni bir hesap oluşturun.</p>
+                <div class="d-flex justify-content-center gap-2">
+                    <a asp-controller="Auth" asp-action="Login" class="btn btn-primary px-4 py-2 rounded-pill shadow-sm" style="background-color: #9E48E5; border: none;">Giriş Yap</a>
+                    <a asp-controller="Auth" asp-action="Register" class="btn btn-outline-secondary px-4 py-2 rounded-pill">Üye Ol</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    .coupon-card { border-radius: 16px; transition: transform 0.3s; }
+    .coupon-card:hover { transform: translateY(-5px); }
+    .coupon-cutout {
+        position: absolute; width: 40px; height: 40px; background: #f8f9fa; border-radius: 50%;
+        left: -20px; z-index: 10;
+    }
+    .coupon-cutout.top { top: 50%; transform: translateY(-50%); }
+    .coupon-cutout.bottom { right: -20px; left: auto; top: 50%; transform: translateY(-50%); }
+</style>

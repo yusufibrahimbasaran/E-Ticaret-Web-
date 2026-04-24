@@ -1,0 +1,79 @@
+@{
+    ViewData["Title"] = "İletişim";
+}
+
+<div class="container py-5">
+    <div class="row g-5">
+        <div class="col-lg-5">
+            <h1 class="fw-bold mb-4">Bizimle İletişime Geçin</h1>
+            <p class="text-muted mb-5">Nexa dünyası ile ilgili her türlü soru, öneri ve görüşleriniz için buradayız. Uzman ekibimiz size en kısa sürede dönüş yapacaktır.</p>
+
+            <div class="d-flex mb-4">
+                <div class="bg-primary bg-opacity-10 p-3 rounded-4 me-3 text-primary">
+                    <i class="bi bi-geo-alt fs-2"></i>
+                </div>
+                <div>
+                    <h6 class="fw-bold mb-1">Genel Merkez</h6>
+                    <p class="text-muted small mb-0">Levent, Büyükdere Cd. No:123, 34394 Şişli/İstanbul</p>
+                </div>
+            </div>
+
+            <div class="d-flex mb-4">
+                <div class="bg-success bg-opacity-10 p-3 rounded-4 me-3 text-success">
+                    <i class="bi bi-envelope fs-2"></i>
+                </div>
+                <div>
+                    <h6 class="fw-bold mb-1">E-Posta</h6>
+                    <p class="text-muted small mb-0">destek@nexa.com.tr</p>
+                </div>
+            </div>
+
+            <div class="d-flex mb-4">
+                <div class="bg-warning bg-opacity-10 p-3 rounded-4 me-3 text-warning">
+                    <i class="bi bi-telephone fs-2"></i>
+                </div>
+                <div>
+                    <h6 class="fw-bold mb-1">Müşteri Hizmetleri</h6>
+                    <p class="text-muted small mb-0">0850 123 45 67 (Hafta içi 09:00 - 18:00)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm rounded-4 p-4">
+                <h4 class="fw-bold mb-4">Mesaj Gönderin</h4>
+                <form>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control bg-light border-0" id="name" placeholder="Adınız">
+                                <label for="name">Ad Soyad</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating mb-3">
+                                <input type="email" class="form-control bg-light border-0" id="email" placeholder="E-posta">
+                                <label for="email">E-posta Adresi</label>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control bg-light border-0" id="subject" placeholder="Konu">
+                                <label for="subject">Konu</label>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-floating mb-4">
+                                <textarea class="form-control bg-light border-0" id="message" placeholder="Mesajınız" style="height: 150px"></textarea>
+                                <label for="message">Mesajınız</label>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-pill px-5 w-100 fw-bold shadow-sm" style="background-color: #9E48E5; border: none;">Gönder</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

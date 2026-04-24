@@ -1,0 +1,93 @@
+@model eticaretsitesi.DTOs.ProductCreateDto
+@{
+    ViewData["Title"] = "Yeni Ürün Ekle";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0 text-gray-800"><i class="bi bi-plus-circle me-2 text-primary"></i>Yeni Ürün Ekle</h4>
+    <a asp-action="Index" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i> Listeye Dön</a>
+</div>
+
+<div class="row">
+    <div class="col-lg-10">
+        <div class="card shadow border-0">
+            <div class="card-body p-4">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    
+                    <div class="row align-items-start">
+                        <div class="col-md-8">
+                            <div class="mb-3">
+                                <label asp-for="Name" class="form-label fw-bold">Ürün Adı <span class="text-danger">*</span></label>
+                                <input asp-for="Name" class="form-control" placeholder="Örn: iPhone 13 128GB" required />
+                                <span asp-validation-for="Name" class="text-danger small"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="Description" class="form-label fw-bold">Ayrıntılı Açıklama</label>
+                                <textarea asp-for="Description" class="form-control" rows="5" placeholder="Ürünün teknik detayları, kullanım alanları vs."></textarea>
+                                <span asp-validation-for="Description" class="text-danger small"></span>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label asp-for="Price" class="form-label fw-bold">Fiyat (₺) <span class="text-danger">*</span></label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">₺</span>
+                                        <input asp-for="Price" class="form-control" type="number" step="0.01" min="0" required />
+                                    </div>
+                                    <span asp-validation-for="Price" class="text-danger small"></span>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label asp-for="Stock" class="form-label fw-bold">Stok Miktarı <span class="text-danger">*</span></label>
+                                    <input asp-for="Stock" class="form-control" type="number" min="0" required />
+                                    <span asp-validation-for="Stock" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label asp-for="ImageUrl" class="form-label fw-bold">Ürün Görsel URL'si</label>
+                                <input asp-for="ImageUrl" class="form-control" placeholder="https://ornek.com/resim.jpg" />
+                                <span asp-validation-for="ImageUrl" class="text-danger small"></span>
+                                <div class="form-text mt-2"><i class="bi bi-info-circle me-1"></i> Şimdilik görseller için doğrudan internet linki (URL) ekleyebilirsiniz.</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="bg-light p-3 rounded-3 border mb-3">
+                                <h6 class="fw-bold mb-3 border-bottom pb-2">Kategorizasyon</h6>
+                                
+                                <div class="mb-3">
+                                    <label asp-for="CategoryId" class="form-label fw-bold">Kategori <span class="text-danger">*</span></label>
+                                    <select asp-for="CategoryId" class="form-select" asp-items="ViewBag.CategoryId" required>
+                                        <option value="">-- Kategori Seçin --</option>
+                                    </select>
+                                    <span asp-validation-for="CategoryId" class="text-danger small"></span>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label asp-for="BrandId" class="form-label fw-bold">Marka</label>
+                                    <select asp-for="BrandId" class="form-select" asp-items="ViewBag.BrandId">
+                                        <option value="">-- Marka Seçin --</option>
+                                    </select>
+                                    <span asp-validation-for="BrandId" class="text-danger small"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <hr class="mb-4">
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <button type="reset" class="btn btn-light me-md-2">Formu Temizle</button>
+                        <button type="submit" class="btn btn-primary px-4 shadow-sm"><i class="bi bi-check-lg"></i> Ürünü Kaydet</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,65 @@
+@model eticaretsitesi.Models.Cart
+
+<div class="offcanvas-header border-bottom">
+    <h5 class="offcanvas-title fw-bold" id="cartOffcanvasLabel"><i class="bi bi-cart3 me-2"></i>Sepetim</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+</div>
+<div class="offcanvas-body d-flex flex-column">
+    @if (Model == null || Model.CartItems == null || !Model.CartItems.Any())
+    {
+        <div class="text-center my-auto">
+            <i class="bi bi-cart-x text-muted" style="font-size: 4rem; opacity: 0.5;"></i>
+            <h5 class="mt-3 text-dark fw-bold">Sepetiniz Boş</h5>
+            <p class="text-muted small">İhtiyacınız olan ürünleri hemen sepetinize ekleyin!</p>
+            <button type="button" class="btn btn-primary rounded-pill mt-2" data-bs-dismiss="offcanvas">Alışverişe Devam Et</button>
+        </div>
+    }
+    else
+    {
+        <div class="flex-grow-1 overflow-auto pe-2 cart-items-container">
+            @foreach (var item in Model.CartItems)
+            {
+                <div class="card border-0 shadow-sm mb-3 position-relative">
+                    <div class="row g-0 align-items-center p-2">
+                        <div class="col-3 text-center">
+                            @if (item.Product != null && item.Product.ProductImages != null && item.Product.ProductImages.Any())
+                            {
+                                <img src="@item.Product.ProductImages.First().ImageUrl" class="img-fluid rounded" style="max-height: 60px; object-fit: cover;" alt="@item.Product.Name">
+                            }
+                            else
+                            {
+                                <div class="bg-light rounded d-flex align-items-center justify-content-center" style="height: 60px;">
+                                    <i class="bi bi-image text-muted"></i>
+                                </div>
+                            }
+                        </div>
+                        <div class="col-7 px-2">
+                            <h6 class="mb-1 text-truncate text-dark small fw-bold" title="@(item.Product?.Name)">@(item.Product?.Name)</h6>
+                            <div class="text-muted small d-flex justify-content-between">
+                                <span>Adet: @item.Quantity</span>
+                                <span class="fw-bold text-primary">@((item.Product?.Price * item.Quantity)?.ToString("C") ?? "0")</span>
+                            </div>
+                        </div>
+                        <div class="col-2 text-end">
+                            <button type="button" class="btn btn-sm btn-outline-danger border-0 remove-from-cart-btn" data-cartitemid="@item.Id" data-productid="@item.ProductId">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="mt-auto pt-3 border-top">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="text-muted fw-bold">Toplam:</span>
+                <span class="fs-4 fw-bolder text-dark">
+                    @(Model.CartItems.Sum(ci => (ci.Product?.Price ?? 0) * ci.Quantity).ToString("C"))
+                </span>
+            </div>
+            <div class="d-grid gap-2">
+                <a asp-controller="Orders" asp-action="Checkout" class="btn btn-success fw-bold rounded-pill shadow-sm"><i class="bi bi-credit-card me-2"></i>Sepeti Onayla</a>
+                <a asp-controller="Cart" asp-action="Index" class="btn btn-light fw-bold rounded-pill text-muted">Sepet Detayına Git</a>
+            </div>
+        </div>
+    }
+</div>

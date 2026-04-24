@@ -1,0 +1,82 @@
+@{
+    ViewData["Title"] = "Sıkça Sorulan Sorular";
+}
+
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="fw-bold display-4 mb-3">Size Nasıl Yardımcı Olabiliriz?</h1>
+        <p class="text-muted">En çok merak edilen konuları sizin için bir araya getirdik.</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="accordion accordion-flush shadow-sm rounded-4 overflow-hidden border" id="faqAccordion">
+                <!-- Item 1 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button fw-bold py-3" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                            Siparişim ne zaman kargoya verilir?
+                        </button>
+                    </h2>
+                    <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-muted">
+                            Hafta içi saat 15:00'a kadar verdiğiniz siparişler aynı gün kargoya teslim edilmektedir. Hafta sonu siparişleri ise Pazartesi günü gönderilir.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed fw-bold py-3" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                            İade süreci nasıl işler?
+                        </button>
+                    </h2>
+                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-muted">
+                            Ürünü teslim aldığınız tarihten itibaren 14 gün içerisinde neden belirtmeksizin iade edebilirsiniz. "Hesabım > Siparişlerim" kısmından iade kodu alarak kargoya teslim etmeniz yeterlidir.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed fw-bold py-3" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                            Ödeme seçenekleri nelerdir?
+                        </div>
+                    </h2>
+                    <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-muted">
+                            Kredi kartı, banka kartı ve Nexa Cüzdan üzerinden güvenli ödeme yapabilirsiniz. Tüm işlemleriniz 256-bit SSL ile korunmaktadır.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed fw-bold py-3" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                             Üyeliğim olmadan alışveriş yapabilir miyim?
+                        </button>
+                    </h2>
+                    <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-muted">
+                            Evet, misafir girişi yaparak sepetinizi oluşturabilir ve alışverişinizi tamamlayabilirsiniz. Ancak sipariş takibi ve kampanyalardan yararlanmak için üye olmanızı öneririz.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-5 p-4 rounded-4 bg-light text-center border-dashed">
+                <p class="mb-0">Aradığınız cevabı bulamadınız mı? <a asp-action="Contact" class="fw-bold text-primary text-decoration-none">Destek ekibimize ulaşın.</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .border-dashed { border: 2px dashed #ddd; }
+    .accordion-button:not(.collapsed) { background-color: rgba(158, 72, 229, 0.05); color: #9E48E5; }
+    .accordion-button:focus { box-shadow: none; }
+</style>

@@ -1,0 +1,23 @@
+@model IEnumerable<eticaretsitesi.Models.Category>
+
+<ul class="categories-list d-flex justify-content-between mb-0 list-unstyled fw-semibold text-color-dark">
+    @if (Model != null)
+    {
+        foreach (var item in Model.Take(9)) // Navbar simetrisi için ilk 9 kategoriyi alıyoruz
+        {
+            <li class="category-item">
+                <a asp-area="" 
+                   asp-controller="Products" 
+                   asp-action="Index" 
+                   asp-route-categoryId="@item.Id" 
+                   class="text-dark text-decoration-none">
+                    @item.Name
+                </a>
+            </li>
+        }
+    }
+
+    <li class="category-item">
+        <a href="#" class="text-decoration-none fw-bold" style="color: #9E48E5;">Çok Satanlar</a>
+    </li>
+</ul>

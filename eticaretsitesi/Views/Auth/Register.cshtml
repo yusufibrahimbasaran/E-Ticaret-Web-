@@ -1,0 +1,132 @@
+@model eticaretsitesi.Models.User
+@{
+    ViewData["Title"] = "Üye Ol";
+}
+
+<div class="row justify-content-center align-items-center" style="min-height: 80vh; margin-top: 2rem; margin-bottom: 4rem;">
+    <div class="col-md-8 col-lg-6">
+        <div class="auth-card p-4 p-lg-5 shadow-lg border-0 bg-white" style="border-radius: 24px; animation: slideInUp 0.6s ease-out;">
+            <div class="text-center mb-5">
+                <h2 class="fw-bolder logo-text mb-1" style="font-size: 3rem;">n<span style="color: #9E48E5;">e</span>xa</h2>
+                <p class="text-muted fw-medium">Avantajlı alışveriş dünyasına hemen katılın</p>
+            </div>
+
+            <form asp-controller="Auth" asp-action="Register" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3 small"></div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input asp-for="Name" class="form-control rounded-pill px-4 border-0 bg-light" placeholder="Adınız" style="height: 60px;" required />
+                            <label asp-for="Name" class="px-4">Adınız</label>
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input asp-for="Surname" class="form-control rounded-pill px-4 border-0 bg-light" placeholder="Soyadınız" style="height: 60px;" required />
+                            <label asp-for="Surname" class="px-4">Soyadınız</label>
+                            <span asp-validation-for="Surname" class="text-danger small"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Email" class="form-control rounded-pill px-4 border-0 bg-light" placeholder="name@example.com" style="height: 60px;" required />
+                    <label asp-for="Email" class="px-4">E-Posta Adresi</label>
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="PhoneNumber" class="form-control rounded-pill px-4 border-0 bg-light" placeholder="05XX XXX XX XX" style="height: 60px;" />
+                    <label asp-for="PhoneNumber" class="px-4">Telefon Numarası</label>
+                    <small class="text-muted ms-4">Örn: 0500 000 00 00</small>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input asp-for="BirthDate" class="form-control rounded-pill px-4 border-0 bg-light" type="date" style="height: 60px;" />
+                            <label asp-for="BirthDate" class="px-4">Doğum Tarihi</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <select asp-for="Gender" class="form-select rounded-pill px-4 border-0 bg-light" style="height: 60px;">
+                                <option value="">Seçiniz</option>
+                                <option value="Erkek">Erkek</option>
+                                <option value="Kadın">Kadın</option>
+                                <option value="Diger">Diğer / Belirtmek İstemiyorum</option>
+                            </select>
+                            <label asp-for="Gender" class="px-4">Cinsiyet</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input asp-for="City" class="form-control rounded-pill px-4 border-0 bg-light" placeholder="İl" style="height: 60px;" />
+                            <label asp-for="City" class="px-4">İl</label>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input asp-for="District" class="form-control rounded-pill px-4 border-0 bg-light" placeholder="İlçe" style="height: 60px;" />
+                            <label asp-for="District" class="px-4">İlçe</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-floating mb-4">
+                    <input asp-for="Password" class="form-control rounded-pill px-4 border-0 bg-light" type="password" placeholder="Şifreniz" style="height: 60px;" required />
+                    <label asp-for="Password" class="px-4">Şifre Oluştur</label>
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <div class="form-check mb-4 ms-2">
+                    <input class="form-check-input" type="checkbox" id="termsCheck" required style="cursor: pointer; border-color: #9E48E5;">
+                    <label class="form-check-label small text-muted" for="termsCheck" style="cursor: pointer;">
+                        <a href="#" class="text-decoration-none fw-bold" style="color: #9E48E5;">Üyelik Sözleşmesini</a> ve <a href="#" class="text-decoration-none fw-bold" style="color: #9E48E5;">KVKK Metnini</a> okudum, onaylıyorum.
+                    </label>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary btn-lg rounded-pill fw-bold py-3 shadow-sm transition-up" style="background-color: #9E48E5; border: none;">
+                        Üyeliği Tamamla <i class="bi bi-person-check ms-2"></i>
+                    </button>
+                </div>
+            </form>
+
+            <div class="text-center mt-5">
+                <p class="text-muted small">Zaten hesabınız var mı? 
+                    <a asp-controller="Auth" asp-action="Login" class="fw-bold text-decoration-none" style="color: #9E48E5;">Giriş Yap</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    @@keyframes slideInUp {
+        from { transform: translateY(30px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+    .auth-card {
+        box-shadow: 0 20px 60px rgba(158, 72, 229, 0.1) !important;
+    }
+    .form-control:focus, .form-select:focus {
+        background-color: #fff !important;
+        box-shadow: 0 0 0 0.25rem rgba(158, 72, 229, 0.1) !important;
+        border: 1px solid rgba(158, 72, 229, 0.5) !important;
+    }
+    input[type="date"]::-webkit-calendar-picker-indicator {
+        cursor: pointer;
+        padding-right: 15px;
+        filter: invert(34%) sepia(93%) saturate(1352%) hue-rotate(248deg) brightness(91%) contrast(101%);
+    }
+</style>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
